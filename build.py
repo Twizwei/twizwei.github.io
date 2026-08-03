@@ -149,13 +149,16 @@ def get_paper_entry(entry_key, entry):
             s += f"""<img src="{entry.fields['img']}" class="img-fluid img-thumbnail" alt="Project image">"""
     s += """</div><div class="col-sm-8">"""
 
+    title_url = entry.fields.get('html') or entry.fields.get('pdf', '')
     if 'award' in entry.fields.keys():
-        s += f"""<a href="{entry.fields['html']}" target="_blank">{entry.fields['title']}</a> <span style="color: red;">({entry.fields['award']})</span><br>"""
+        s += f"""<a href="{title_url}" target="_blank">{entry.fields['title']}</a> <span style="color: red;">({entry.fields['award']})</span><br>"""
     else:
-        s += f"""<a href="{entry.fields['html']}" target="_blank">{entry.fields['title']}</a> <br>"""
+        s += f"""<a href="{title_url}" target="_blank">{entry.fields['title']}</a> <br>"""
 
     s += f"""{generate_person_html(entry.persons['author'])} <br>"""
-    if 'Cropper' in entry.fields['title'] or 'RELIC' in entry.fields['title']:
+    if 'contribution' in entry.fields:
+        s += f"""<span style="font-style: italic;">{entry.fields['contribution']}</span> <br>"""
+    elif 'Cropper' in entry.fields['title'] or 'RELIC' in entry.fields['title']:
         # Add an additional line to indicate "* means equal contribution"
         s += """<span style="font-style: italic;">*: equal contribution</span> <br>"""
     # Handle both conference papers (booktitle) and journal articles (journal)
@@ -169,7 +172,7 @@ def get_paper_entry(entry_key, entry):
     artefacts = {'html': 'Project Page', 'pdf': 'Paper', 'supp': 'Supplemental', 'video': 'Video', 'poster': 'Poster', 'code': 'Code', 'media': 'Media Coverage'}
     i = 0
     for (k, v) in artefacts.items():
-        if k in entry.fields.keys():
+        if k in entry.fields.keys() and entry.fields[k]:
             if i > 0:
                 s += ' / '
             s += f"""<a href="{entry.fields[k]}" target="_blank">{v}</a>"""
