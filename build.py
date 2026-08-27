@@ -8,18 +8,17 @@ def get_personal_data():
     linkedin = "yiran-xu"
     bio_text = f"""
                 <p>
-                    I'm a research scientist at <a href="https://research.adobe.com/">Adobe Research</a>. 
-                    I received my Ph.D. from the <a href="https://umd.edu/">University of Maryland, College Park</a>, 
+                    I am a research scientist at <a href="https://research.adobe.com/">Adobe Research</a>.
+                    I am working on efficient and scalable modeling for long-context visual systems.
+                </p>
+                <p>
+                    In the past, I had rich experiences in building and taming generative models for real applications,
+                    including large-scale vision enhancement models, image/video editing and 3D.
+                </p>
+                <p>
+                    I received my Ph.D. from the <a href="https://umd.edu/">University of Maryland, College Park</a>,
                     where I was advised by Prof. <a href="https://jbhuang0604.github.io/">Jia-Bin Huang</a>.
-                </p>
-                <p>
-                    My research interests are in computer vision and deep learning, focusing on generative models and their applications, especially in <b>videos</b>.
-                </p>
-                <p>
-                    I've interned at <sup><img src="./assets/img/gdm_logos.svg" width="20"/></sup><a href="https://deepmind.google/">Google DeepMind</a>,
-                    <sup><img src="./assets/img/adobe_logo.png" width="15"/></sup><a href="https://research.adobe.com/">Adobe Research</a> 
-                    and <sup><img src="./assets/img/snapchat-logo.svg" width="20"/></sup><a href="https://research.snap.com/">Snap Research</a>, 
-                    where I had the pleasure of collaborating with many<button class="btn btn-link" type="button" data-toggle="collapse" data-target="#collapsecollaborator" aria-expanded="false" aria-controls="collapseExample" style="margin-left: -6px; margin-top: -4px;">talented researchers.</button>
+                    I am also very fortunate to work with many <button class="btn btn-link" type="button" data-toggle="collapse" data-target="#collapsecollaborator" aria-expanded="false" aria-controls="collapseExample" style="margin-left: -6px; margin-top: -4px;">talented researchers.</button>
                     <div class="collapse" id="collapsecollaborator">
                         <div class="card card-body">
                                 <p>
@@ -298,7 +297,7 @@ def get_index_html():
                     </div>
                 </div>
                 <div class="row" style="margin-top: 1em;" id="publications">
-                    <div class="col-sm-13" style="">
+                    <div class="col-sm-12" style="">
                         <h4>Publications</h4>
                         {pub}
                     </div>
